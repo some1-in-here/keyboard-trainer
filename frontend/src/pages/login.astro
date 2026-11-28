@@ -1,0 +1,57 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+<MainLayout title="Sign in | Keyboard Trainer">
+  <main class="wrapper-login">
+    <div class="login-form login-form_switchable container" id="container">
+      <section class="form-container sign-in-container">
+        <p class="eyebrow">Your practice space</p>
+        <h1 tabindex="-1">Welcome back</h1>
+        <p class="auth-description">Sign in to continue practicing and see your progress.</p>
+        <form id="sign-in">
+          <label><span>Email</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email" required/></label>
+          <label><span>Password</span><input name="password" type="password" placeholder="Your password" autocomplete="current-password" required/></label>
+          <button type="button" class="forgot-password">Forgot your password?</button>
+          <button type="submit" class="button button_login">Sign in</button>
+        </form>
+      </section>
+      <section class="form-container sign-up-container" inert>
+        <p class="eyebrow">Start practicing</p>
+        <h1 tabindex="-1">Create an account</h1>
+        <p class="auth-description">Track your typing speed, accuracy and personal results.</p>
+        <form id="register">
+          <label><span>Name</span><input name="name" type="text" placeholder="Your name" autocomplete="name" required/></label>
+          <label><span>Email</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email" required/></label>
+          <label><span>Password</span><input name="password" type="password" placeholder="Create a password" autocomplete="new-password" required/></label>
+          <button type="submit" class="button button_login">Create account</button>
+        </form>
+      </section>
+      <aside class="overlay-container">
+        <div class="overlay">
+          <div class="overlay-panel overlay-right">
+            <div class="auth-keys" aria-hidden="true"><span>F</span><span>O</span><span>C</span><span>U</span><span>S</span></div>
+            <h2>Small steps.<br/>Better typing.</h2>
+            <p>Practice at your own pace, build confidence and track how far you've come.</p>
+            <a class="button" id="signUp" href="#register">Create an account</a>
+          </div>
+          <div class="overlay-panel overlay-left" inert>
+            <div class="auth-keys" aria-hidden="true"><span>F</span><span>O</span><span>C</span><span>U</span><span>S</span></div>
+            <h2>Already practicing?</h2>
+            <p>Pick up where you left off and see your personal results.</p>
+            <a class="button" id="signIn" href="#sign-in">Sign in instead</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</MainLayout>
+<script>
+  import init from "../scripts/pagesSplitting/login";
+  import { ready } from "../scripts/bootstrap";
+  void ready().then(() => init()).catch(() => {
+    const message = document.createElement("p");
+    message.setAttribute("role", "alert");
+    message.textContent = "Unable to load this page. Please try again.";
+    document.querySelector(".site-content")?.prepend(message);
+  });
+</script>

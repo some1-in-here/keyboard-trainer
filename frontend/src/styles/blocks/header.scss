@@ -1,0 +1,25 @@
+.main-navbar { background: var(--surface); border-bottom: 1px solid var(--border); position: relative; z-index: 20; }
+.menu { width: min(1200px, calc(100% - 48px)); min-height: 72px; margin: auto; display: flex; align-items: center; gap: 28px; }
+.menu__left, .menu__main, .menu__right { display: flex; align-items: center; gap: 5px; }
+.menu__right { margin-left: auto; }
+.menu__item { position: relative; }
+.menu__main-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px; font-size: .87rem; font-weight: 550; color: var(--muted); white-space: nowrap; }
+.menu__main-link:hover, .menu__main-link[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+.menu__main-link.logo { gap: 10px; font-size: 1rem; font-weight: 750; letter-spacing: -.035em; color: var(--ink); padding-left: 0; background: transparent; }
+.brand-mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: white; flex: none; }
+.brand-mark svg { width: 23px; height: 23px; }
+.menu__item_login { display: flex; align-items: center; gap: 6px; }
+.menu__item_login .button { min-height: 38px; }
+.menu__profile { display: flex; align-items: center; gap: 9px; }
+.menu__profile .user-picture { width: 28px; height: 28px; border-radius: 50%; }
+.menu__profile .menu__title-link { max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+.burger { display: none; padding: 8px; width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 9px; }
+.burger svg { display: block; margin: auto; }
+@media (max-width: 900px) {
+  .menu { width: calc(100% - 32px); flex-wrap: wrap; gap: 0; min-height: 64px; padding: 10px 0; }
+  .burger { display: block; margin-left: auto; }
+  .menu__main, .menu__right { display: none; width: 100%; margin: 0; }
+  .main-navbar_active .menu__main, .main-navbar_active .menu__right { display: flex; flex-wrap: wrap; padding-top: 10px; }
+  .main-navbar_active .menu__right { border-top: 1px solid var(--border); margin-top: 10px; }
+  .menu__main-link { padding: 9px 10px; }
+}

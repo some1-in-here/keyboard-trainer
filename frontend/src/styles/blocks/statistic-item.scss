@@ -1,0 +1,10 @@
+.statistic { display: grid; gap: 12px; }
+.statistic-item { display: flex; align-items: flex-start; gap: 12px; padding: 18px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); min-width: 0; }
+.statistic-item__wrapper-image { width: 34px; height: 34px; flex: none; background: var(--accent-soft); border-radius: 9px; padding: 8px; }
+.statistic-item__wrapper-image svg { width: 100%; height: 100%; fill: var(--accent); display: block; }
+.statistic-item__title { text-transform: uppercase; letter-spacing: .055em; font-size: .67rem; font-weight: 700; color: var(--muted); }
+.statistic-item__wrapper-value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+.statistic-item__value { font-size: clamp(1.65rem, 3vw, 2.05rem); line-height: 1.25; letter-spacing: -.05em; font-weight: 680; font-variant-numeric: tabular-nums; }
+.statistic-item__units { font-size: .7rem; color: var(--muted); }
+@media (max-width: 900px) { .statistic { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 450px) { .statistic-item { padding: 12px; gap: 8px; } .statistic-item__wrapper-image { width: 28px; height: 28px; padding: 6px; } }

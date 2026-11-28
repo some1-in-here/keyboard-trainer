@@ -1,0 +1,15 @@
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 10px 18px; border: 1px solid var(--border);
+  border-radius: 9px; background: var(--surface); color: var(--ink);
+  font-size: .88rem; font-weight: 650; line-height: 1.35; text-align: center;
+  transition: background .16s, border-color .16s, color .16s;
+  &:hover { background: var(--surface-muted); border-color: #b6c4ba; }
+  &:disabled { opacity: .5; cursor: not-allowed; }
+  &_login, &_primary, &.agree, &.modal__start-print-btn, &.edit-profile__save-btn {
+    background: var(--accent); border-color: var(--accent); color: white;
+    &:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  }
+  &_tab-trigger, &_in-text { min-height: 36px; border-color: transparent; background: transparent; color: var(--muted); }
+  &_in-text_active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-soft); }
+}

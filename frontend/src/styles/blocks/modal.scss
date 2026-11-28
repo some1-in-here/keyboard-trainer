@@ -1,0 +1,35 @@
+.modal { display: none; position: fixed; inset: 0; z-index: 50; padding: 20px; background: #172a2373; align-items: center; justify-content: center; overflow-y: auto; }
+.modal_active { display: flex; }
+.modal__dialog { position: relative; width: min(680px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; display: flex; gap: 24px; align-items: stretch; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: clamp(20px, 4vw, 32px); box-shadow: 0 20px 70px #11251e33; }
+.modal__main-wrapper, .modal__left, .modal__right { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; justify-content: center; }
+.modal__main-wrapper { align-items: center; text-align: center; }
+.modal__right { padding-left: 24px; border-left: 1px solid var(--border); }
+.modal__title { font-size: 1.3rem; font-weight: 670; line-height: 1.3; letter-spacing: -.025em; }
+.modal__icon { width: 48px; height: 48px; padding: 12px; border-radius: 12px; background: var(--accent-soft); }
+.modal__icon svg { display: block; width: 100%; height: 100%; fill: var(--accent); }
+.modal__icon_close, .modal__icon_reset { background: var(--danger-soft); }
+.modal__icon_close svg, .modal__icon_reset svg { fill: var(--danger); }
+.modal__close-trigger { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; padding: 7px; border-radius: 7px; background: var(--surface-muted); }
+.modal__close-trigger svg { width: 100%; height: 100%; }
+.modal__close-trigger path { stroke: var(--ink); }
+.modal__wrapper-buttons { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; color: var(--muted); }
+.modal_delete-account .agree, .modal_reset-progress .agree { background: var(--danger); border-color: var(--danger); }
+.modal__wrapper-trainer-options { display: grid; gap: 12px; width: 100%; }
+.modal__wrapper-field { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
+.modal__wrapper-field label { flex: 1; }
+.modal__wrapper-field span { display: block; font-size: .75rem; color: var(--muted); overflow-wrap: anywhere; }
+.modal__left label, .modal form { width: 100%; }
+.modal__left textarea { min-height: 120px; }
+.modal form { max-width: 350px; }
+.modal_start-print { position: static; inset: auto; background: transparent; padding: 0; overflow: visible; margin-bottom: 20px; }
+.modal_start-print .modal__dialog { width: 100%; max-height: none; box-shadow: var(--shadow); }
+.modal_start-print .modal__main-wrapper { flex-direction: row; align-items: center; justify-content: flex-start; flex-wrap: wrap; text-align: left; }
+.modal_start-print .modal__main-wrapper .button { margin-left: auto; }
+@media (max-width: 600px) {
+  .modal__dialog { flex-direction: column; gap: 18px; }
+  .modal__right { padding-left: 0; padding-top: 18px; border-left: 0; border-top: 1px solid var(--border); }
+  .modal_start-print .modal__main-wrapper .button { margin-left: 0; }
+}
+
+.modal__start-copy { min-width: 0; }
+.modal__start-hint { color: var(--muted); font-size: .82rem; margin-top: 5px; }

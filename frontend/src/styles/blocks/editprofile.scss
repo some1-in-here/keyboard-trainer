@@ -1,0 +1,10 @@
+.edit-profile { max-width: 700px; margin: auto; }
+.edit-profile__wrapper-user-picture { display: flex; gap: 16px; align-items: center; margin-bottom: 26px; }
+.edit-profile__user-picture, .edit-profile__user-picture .user-picture { width: 72px; height: 72px; border-radius: 50%; }
+.edit-profile__change-user-picture input { display: none; }
+.edit-profile__form { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+.edit-profile__form-field { max-width: 430px; }
+.edit-profile__form-field label { margin-bottom: 6px; }
+.edit-profile__wrapper-form-choose { display: flex; flex-wrap: wrap; gap: 10px; }
+.edit-profile__link { display: block; padding: 7px 0; color: var(--accent); font-size: .9rem; }
+.edit-profile__link.danger { color: var(--danger); }

@@ -1,0 +1,20 @@
+.home-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-items: center; gap: clamp(24px, 5vw, 64px); padding: 28px 0 48px; }
+.home-hero__copy h1 { font-size: clamp(2.6rem, 5.7vw, 4.8rem); max-width: 13ch; line-height: 1.02; letter-spacing: -.065em; margin: 14px 0 20px; }
+.home-hero__copy > p:not(.eyebrow) { color: var(--muted); max-width: 46ch; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 12px; }
+.home-note { font-size: .79rem; }
+.home-preview { background: var(--surface); padding: clamp(16px, 3vw, 24px); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); }
+.home-preview__top, .home-preview__bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .75rem; font-weight: 600; }
+.home-preview__status { color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 4px 10px; }
+.home-preview__sample { font: 500 clamp(1.05rem, 2vw, 1.35rem)/1.8 var(--mono); color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 18px 0; }
+.home-preview__sample span { color: var(--accent); }
+.home-preview__sample b { background: var(--accent-soft); color: var(--ink); border-bottom: 2px solid var(--accent); }
+.home-preview__keys { display: grid; gap: 5px; background: #e5e9e4; border-radius: 12px; padding: 10px; margin-bottom: 15px; }
+.home-preview__keys div { display: flex; justify-content: center; gap: 5px; }
+.home-preview__keys span { flex: 0 1 36px; aspect-ratio: 1; display: grid; place-items: center; min-width: 0; background: #fff; border: 1px solid #d2dbd2; border-radius: 5px; box-shadow: 0 2px #c6d0c7; font: 500 clamp(.55rem, 1vw, .75rem) var(--mono); }
+.home-preview__keys .key-accent { background: var(--accent); color: white; border-color: var(--accent); }
+.home-preview__keys .space-key { aspect-ratio: auto; height: 28px; flex-basis: 44%; }
+.home-feature { display: flex; flex-direction: column; transition: border-color .16s; }
+.home-feature:hover { border-color: var(--accent); }
+.home-feature__link { color: var(--accent); font-size: .83rem; font-weight: 650; margin-top: auto; padding-top: 20px; }
+@media (max-width: 760px) { .home-hero { grid-template-columns: 1fr; padding-top: 8px; } .home-hero__copy h1 { max-width: none; } }

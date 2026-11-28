@@ -1,0 +1,89 @@
+.wrapper-login { width: min(880px, 100%); margin: clamp(8px, 5vw, 50px) auto; }
+.login-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+.form-container { padding: clamp(24px, 4vw, 48px); align-self: center; min-width: 0; }
+.form-container h1 { font-size: clamp(1.55rem, 3vw, 2.1rem); }
+.auth-description { color: var(--muted); font-size: .91rem; margin: 7px 0 20px; }
+.form-container form { gap: 14px; }
+.form-container label span { display: block; margin-bottom: 5px; }
+.form-container .button_login { width: 100%; margin-top: 5px; }
+.forgot-password { align-self: flex-end; padding: 0; font-size: .81rem; color: var(--accent); }
+.forgot-password:hover { text-decoration: underline; }
+.overlay-container { background: #e4eee7; min-height: 440px; display: flex; }
+.overlay { width: 100%; display: flex; }
+.overlay-panel { width: 100%; padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; }
+.overlay-panel h2 { font-size: clamp(1.5rem, 3vw, 2rem); color: #244e40; }
+.overlay-panel p { color: #4b685a; font-size: .92rem; }
+.overlay-panel .button { border-color: #a6c1af; background: transparent; color: #244e40; }
+.overlay-panel .button:hover { background: #d4e5d9; }
+.auth-keys { display: flex; gap: 5px; margin-bottom: 8px; }
+.auth-keys span { display: grid; place-items: center; width: 37px; height: 39px; border-radius: 7px; background: #f7fbf7; border: 1px solid #afc7b5; box-shadow: 0 2px #b4c9ba; font: 600 .83rem var(--mono); color: #35604e; }
+.login-form .recovery-container:not(.active) { display: none; }
+@media (max-width: 680px) {
+  .login-form { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
+  .overlay-container { min-height: 0; }
+  .overlay-panel { padding: 24px; gap: 10px; }
+  .overlay-panel .auth-keys { display: none; }
+}
+
+/* Forms stay in their own columns; only the foreground panel moves. */
+.login-form_switchable {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  .form-container {
+    grid-row: 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--surface);
+  }
+
+  .sign-in-container { grid-column: 1; }
+  .sign-up-container { grid-column: 2; }
+
+  .overlay-container {
+    grid-area: 1 / 2;
+    z-index: 1;
+    transform: translateX(0);
+  }
+
+  .overlay { display: grid; }
+  .overlay-panel { grid-area: 1 / 1; opacity: 1; visibility: visible; }
+  .overlay-left { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  &.active-right {
+    .overlay-container { transform: translateX(-100%); }
+    .overlay-right { opacity: 0; visibility: hidden; pointer-events: none; }
+    .overlay-left { opacity: 1; visibility: visible; pointer-events: auto; }
+  }
+
+  &.auth-ready {
+    .overlay-container { transition: transform .48s cubic-bezier(.22, .7, .25, 1); }
+    .overlay-panel {
+      transition: opacity .25s ease, visibility 0s linear;
+      &:not([inert]) { transition-delay: .10s, 0s; }
+      &[inert] { transition-delay: 0s, .25s; }
+    }
+  }
+}
+
+@media (max-width: 680px) {
+  .login-form_switchable {
+    grid-template-columns: minmax(0, 1fr);
+    .form-container { grid-area: 1 / 1; }
+    .sign-up-container { opacity: 0; visibility: hidden; pointer-events: none; }
+    .overlay-container { grid-area: 2 / 1; }
+
+    &.active-right {
+      .sign-in-container { opacity: 0; visibility: hidden; pointer-events: none; }
+      .sign-up-container { opacity: 1; visibility: visible; pointer-events: auto; }
+      .overlay-container { transform: none; }
+    }
+
+    &.auth-ready .form-container {
+      transition: opacity .25s ease, visibility 0s linear;
+      &:not([inert]) { transition-delay: .10s, 0s; }
+      &[inert] { transition-delay: 0s, .25s; }
+    }
+  }
+}

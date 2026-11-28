@@ -1,0 +1,34 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import "../styles/blocks/home.scss";
+---
+<MainLayout title="Keyboard Trainer">
+  <main class="home">
+    <section class="home-hero">
+      <div class="home-hero__copy">
+        <p class="eyebrow">Touch typing · Practice · Progress</p>
+        <h1>Better typing,<br/>one key at a time.</h1>
+        <p>Measure your speed, practice difficult characters and follow your progress with a focused keyboard trainer.</p>
+        <div class="home-actions">
+          <a class="button button_primary" href="/testing">Start a speed test</a>
+          <a class="button" href="/preparation">Learn the basics</a>
+        </div>
+        <p class="home-note">Create a free account to practice and save your results.</p>
+      </div>
+      <div class="home-preview" aria-hidden="true">
+        <div class="home-preview__top"><span>Practice session</span><span class="home-preview__status">Ready</span></div>
+        <div class="home-preview__sample"><span>Small steps</span> <b>l</b>ead to better typing.</div>
+        <div class="home-preview__keys">
+          {["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"].map(row => <div>{row.split("").map(key => <span class:list={{ "key-accent": key === "F" || key === "J" }}>{key}</span>)}</div>)}
+          <div><span class="space-key">space</span></div>
+        </div>
+        <div class="home-preview__bottom"><span>Focus on accuracy.</span><span>QWERTY / EN</span></div>
+      </div>
+    </section>
+    <div class="guide-grid">
+      <a class="info-card home-feature" href="/testing"><span class="guide-number">01 / Measure</span><h2>Speed test</h2><p>Measure characters per minute and see your accuracy for individual keys.</p><span class="home-feature__link">Open speed test →</span></a>
+      <a class="info-card home-feature" href="/trainer"><span class="guide-number">02 / Improve</span><h2>Adaptive trainer</h2><p>Practice the characters you struggle with and customize your exercises.</p><span class="home-feature__link">Open trainer →</span></a>
+      <a class="info-card home-feature" href="/testing/custom"><span class="guide-number">03 / Personalize</span><h2>Custom text</h2><p>Use your own text to practice words, punctuation and familiar phrases.</p><span class="home-feature__link">Use custom text →</span></a>
+    </div>
+  </main>
+</MainLayout>
