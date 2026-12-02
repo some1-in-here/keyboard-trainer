@@ -26,9 +26,11 @@ export function createApp(db: Pool, frontendDir = fileURLToPath(new URL("../../f
             directives: {
                 defaultSrc: ["'self'"],
                 scriptSrc: ["'self'"],
-                styleSrc: ["'self'", "'unsafe-inline'"],
+                styleSrc: ["'self'"],
+                styleSrcAttr: ["'unsafe-inline'"],
                 imgSrc: ["'self'", "data:", "https://i.giphy.com"],
                 objectSrc: ["'none'"],
+                formAction: ["'self'"],
                 upgradeInsecureRequests: config.NODE_ENV === "production" ? [] : null
             }
         }

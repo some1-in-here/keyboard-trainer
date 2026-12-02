@@ -45,6 +45,24 @@ describe("HTTP API", () => {
         expect(response.status).toBe(403);
     });
 
+    it("rejects a foreign same-site origin even with the custom header", async () => {
+        const response = await fetch(origin + "/api/logout", {
+            method: "DELETE",
+            headers: {"X-Requested-With": "KeyboardTrainer", "Origin": "https://other.example.com", "Sec-Fetch-Site": "same-site"}
+        });
+        expect(response.status).toBe(403);
+    });
+
+    it("rejects an unknown recovery token before hashing", async () => {
+        execute.mockResolvedValueOnce([[]]);
+        const response = await fetch(origin + "/api/recover/changepassword", {
+            method: "POST",
+            headers: {"Content-Type": "application/json", "X-Requested-With": "KeyboardTrainer", "Cookie": "kt_recovery_verified=" + "a".repeat(64)},
+            body: JSON.stringify({password: "a long new password"})
+        });
+        expect(response.status).toBe(401);
+    });
+
     it("rejects invalid registration payload", async () => {
         const response = await fetch(origin + "/api/register", {
             method: "POST",

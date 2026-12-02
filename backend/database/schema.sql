@@ -52,14 +52,12 @@ CREATE TABLE IF NOT EXISTS sessions
 CREATE TABLE IF NOT EXISTS password_recovery
 (
     user_id
-    INT
-    PRIMARY
-    KEY,
+    INT NOT NULL,
     request_hash
     CHAR
 (
     64
-) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
     code_hash CHAR
 (
     64
@@ -70,6 +68,8 @@ CREATE TABLE IF NOT EXISTS password_recovery
 (
     64
 ) CHARACTER SET ascii COLLATE ascii_bin UNIQUE,
+    INDEX recovery_user_idx (user_id),
+    INDEX recovery_expiry_idx (expires_at),
     FOREIGN KEY
 (
     user_id

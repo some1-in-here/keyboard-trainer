@@ -24,6 +24,12 @@ describe("typing statistics", () => {
             countMistakes: 1
         });
     });
+    it("bounds and rejects duplicate character statistics", () => {
+        const char = {char: "a", speed: 10, accuracy: 100, totalNumber: 1, countMistakes: 0};
+        expect(statisticsSchema.safeParse({text: "a", statistic: [char, char]}).success).toBe(false);
+        expect(statisticsSchema.safeParse({text: "a", statistic: Array.from({length: 257}, (_, i) => ({...char, char: String(i)}))}).success).toBe(false);
+        expect(statisticsSchema.safeParse({text: "a", statistic: [char]}).success).toBe(true);
+    });
     it("rejects impossible statistics", () => expect(statisticsSchema.safeParse({
         text: "a",
         statistic: [{

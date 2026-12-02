@@ -19,22 +19,33 @@ export const mailLimit = rateLimit({
     standardHeaders: "draft-8", legacyHeaders: false
 });
 const history = new Map<string, number[]>();
+let globalHistory: number[] = [];
 export function allowMail(address: string): boolean {
     const now = Date.now(), cutoff = now - 3_600_000;
+    globalHistory = globalHistory.filter(value => value > cutoff);
+    if (globalHistory.length >= 60 || pending.length + active >= 8) return false;
     for (const [key, values] of history) if (values.every(value => value <= cutoff)) history.delete(key);
     const values = (history.get(address) ?? []).filter(value => value > cutoff);
     if (values.length >= 5 || (values.length && now - values[values.length - 1] < 60_000)) return false;
     if (history.size >= 1000 && !history.has(address)) return false;
     history.set(address, [...values, now]);
+    globalHistory.push(now);
     return true;
 }
 
 let active = 0;
+const pending: {to: string; subject: string; text: string}[] = [];
+function drain(): void {
+    while (active < 2 && pending.length) {
+        const message = pending.shift()!;
+        active++;
+        void transport.sendMail({from: config.EMAIL_ADDRESS, ...message})
+            .catch(() => console.error("Email delivery failed"))
+            .finally(() => { active--; drain(); });
+    }
+}
 export function sendMail(to: string, subject: string, text: string): void {
-    // No unbounded queue and no SMTP timing signal in the HTTP response.
-    if (active >= 2) { console.error("Email service busy"); return; }
-    active++;
-    void transport.sendMail({from: config.EMAIL_ADDRESS, to, subject, text})
-        .catch(() => console.error("Email delivery failed"))
-        .finally(() => { active--; });
+    if (pending.length + active >= 8) { console.error("Email service busy"); return; }
+    pending.push({to, subject, text});
+    drain();
 }

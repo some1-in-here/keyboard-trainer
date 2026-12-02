@@ -1,6 +1,6 @@
 import {describe, expect, it} from "vitest";
 import {cookieOptions, hashToken, newToken} from "../backend/src/modules/auth/session";
-import {loginSchema, registerSchema} from "../backend/src/modules/auth/schemas";
+import {changePasswordSchema, loginSchema, registerSchema, updateProfileSchema} from "../backend/src/modules/auth/schemas";
 import {csrf} from "../backend/src/middleware/http";
 import type {Request, Response} from "express";
 
@@ -23,6 +23,13 @@ describe("authentication", () => {
             name: "Alice",
             password: "x"
         }).success).toBe(false);
+    });
+    it("requires a current password for credential changes and a strong new password", () => {
+        expect(changePasswordSchema.safeParse({password: "a long new password"}).success).toBe(false);
+        expect(changePasswordSchema.safeParse({currentPassword: "old", password: "short"}).success).toBe(false);
+        expect(changePasswordSchema.safeParse({currentPassword: "old", password: "a long new password"}).success).toBe(true);
+        expect(updateProfileSchema.safeParse({name: "Alice", email: "a@b.com"}).success).toBe(false);
+        expect(loginSchema.safeParse({email: "a@b.com", password: "legacy"}).success).toBe(true);
     });
     it("blocks requests without CSRF header", () => {
         let status = 0, next = false;

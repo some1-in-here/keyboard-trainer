@@ -91,8 +91,7 @@ export function authRoutes(db: Pool) {
             const [fresh] = await rows<User>(conn, "SELECT * FROM user WHERE id=? FOR UPDATE", [user.id]);
             if (!fresh || fresh.password !== user.password || fresh.email !== user.email) throw new HttpError(401, "Invalid email or password");
             // Keep at most five sessions per account.
-            const sessions = await rows<RowDataPacket>(conn, "SELECT token_hash FROM sessions WHERE user_id=? ORDER BY expires_at DESC,token_hash LIMIT 100 OFFSET 4", [user.id]);
-            for (const session of sessions) await conn.execute("DELETE FROM sessions WHERE token_hash=? AND user_id=?", [session.token_hash, user.id]);
+            await conn.execute("DELETE FROM sessions WHERE user_id=? AND token_hash NOT IN (SELECT token_hash FROM (SELECT token_hash FROM sessions WHERE user_id=? ORDER BY expires_at DESC,token_hash LIMIT 4) AS recent)", [user.id, user.id]);
             return createSession(conn, user.id);
         });
         setSession(res, token);
@@ -122,12 +121,13 @@ export function authRoutes(db: Pool) {
             if (!allowMail(address)) throw new HttpError(429, "Wait before requesting another verification email");
         }
         const token = needsVerification ? newToken() : null;
+        if (token) await db.execute("DELETE FROM email_verification WHERE expires_at<=?", [Date.now()]);
         await transaction(db, async conn => {
             const user = await lockedUser(conn, req, res);
             if (user.password !== expected || user.email !== current.email || user.email_verified_at !== current.email_verified_at) throw new HttpError(401, "Credentials changed; sign in again");
             await conn.execute("UPDATE user SET name=? WHERE id=?", [name, user.id]);
             if (token) {
-                await conn.execute("DELETE FROM email_verification WHERE user_id=? OR expires_at<=?", [user.id, Date.now()]);
+                await conn.execute("DELETE FROM email_verification WHERE user_id=?", [user.id]);
                 await conn.execute("INSERT INTO email_verification(token_hash,email,user_id,expires_at) VALUES(?,?,?,?)", [hashToken(token), address, user.id, Date.now() + ttl]);
             }
         });

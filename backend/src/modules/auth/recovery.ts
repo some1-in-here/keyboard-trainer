@@ -37,10 +37,11 @@ export function recoveryRoutes(db: Pool) {
         requireMail();
         if (allowMail(address)) {
             const token = newToken(), code = String(randomInt(100000, 1000000));
+            await db.execute("DELETE FROM password_recovery WHERE expires_at<=?", [Date.now()]);
             const recipient = await transaction(db, async conn => {
                 const [user] = await rows<User>(conn, "SELECT * FROM user WHERE email=? FOR UPDATE", [address]);
                 if (!user || user.email_verified_at === null) return null;
-                await conn.execute("INSERT INTO password_recovery(user_id,request_hash,code_hash,expires_at,attempts,verified_hash) VALUES(?,?,?,?,0,NULL) ON DUPLICATE KEY UPDATE request_hash=VALUES(request_hash),code_hash=VALUES(code_hash),expires_at=VALUES(expires_at),attempts=0,verified_hash=NULL", [user.id, hashToken(token), digest(token, code), Date.now() + ttl]);
+                await conn.execute("INSERT INTO password_recovery(user_id,request_hash,code_hash,expires_at,attempts,verified_hash) VALUES(?,?,?,?,0,NULL)", [user.id, hashToken(token), digest(token, code), Date.now() + ttl]);
                 return user.email;
             });
             if (recipient) sendMail(recipient, "Keyboard Trainer recovery", "Your recovery code is " + code + ". It expires in five minutes.");

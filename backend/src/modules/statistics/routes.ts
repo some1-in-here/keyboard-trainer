@@ -16,7 +16,7 @@ const charSchema = z.object({
 }).refine(value => value.countMistakes <= value.totalNumber);
 export const statisticsSchema = z.object({
     text: z.string().min(1).max(10000),
-    statistic: z.array(charSchema).min(1).max(256)
+    statistic: z.array(charSchema).min(1).max(256).refine(values => new Set(values.map(value => value.char)).size === values.length, "Duplicate character statistics")
 });
 
 interface TextRow extends RowDataPacket {

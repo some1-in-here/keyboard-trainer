@@ -22,4 +22,4 @@ const origin = new URL(config.APP_ORIGIN);
 if (origin.origin !== config.APP_ORIGIN) throw new Error("APP_ORIGIN must be an origin without a trailing slash");
 if (config.NODE_ENV === "production" && (!config.DB_PASSWORD || origin.protocol !== "https:")) throw new Error("Production requires a DB password and HTTPS APP_ORIGIN");
 
-if (config.TRUST_PROXY === "true" || config.TRUST_PROXY === "*") throw new Error("Specify a trusted proxy address or subnet, not all proxies");
+if (["true", "*", "0.0.0.0/0", "::/0"].includes(config.TRUST_PROXY.trim())) throw new Error("Specify a trusted proxy address or subnet, not all proxies");
