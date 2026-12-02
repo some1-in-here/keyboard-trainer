@@ -4,7 +4,7 @@ import {createApp} from "./server.js";
 
 try {
     await pool.query("SELECT 1");
-    const server = createApp(pool).listen(config.PORT, () => {
+    const server = createApp(pool).listen(config.PORT, config.HOST, () => {
         console.log("listening on port " + config.PORT);
         console.log("http://localhost:" + config.PORT);
     });

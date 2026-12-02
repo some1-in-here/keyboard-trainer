@@ -57,11 +57,13 @@ export interface IStatisticWithText {
 }
 
 export interface IDataPasswordConfirmation {
+    currentPassword: string,
     password: string,
     repeatPassword: string
 }
 
 export interface IDataMainData {
+    currentPassword: string,
     name: string,
     email: string
 }

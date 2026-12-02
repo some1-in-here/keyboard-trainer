@@ -1,3 +1,4 @@
+import {config} from "../config/env.js";
 import type {NextFunction, Request, Response} from "express";
 import {ZodError} from "zod";
 
@@ -13,7 +14,11 @@ export function csrf(req: Request, res: Response, next: NextFunction): void {
         return;
     }
     // A custom non-simple header is required; no CORS is enabled. Cross-site forms cannot send it.
-    if (req.get("X-Requested-With") !== "KeyboardTrainer" || req.get("Sec-Fetch-Site") === "cross-site") {
+    const origin = req.get("Origin");
+    const allowed = config.NODE_ENV === "development"
+        ? [config.APP_ORIGIN, "http://localhost:4321", "http://127.0.0.1:4321"]
+        : [config.APP_ORIGIN];
+    if ((origin !== undefined && !allowed.includes(origin)) || req.get("X-Requested-With") !== "KeyboardTrainer" || req.get("Sec-Fetch-Site") === "cross-site") {
         res.status(403).json({message: "Invalid request origin"});
         return;
     }
@@ -39,6 +44,14 @@ export function errors(error: unknown, _req: Request, res: Response, next: NextF
     }
     if (error instanceof SyntaxError && "status" in error && error.status === 400) {
         res.status(400).json({message: "Invalid JSON"});
+        return;
+    }
+    if (error instanceof Error && /Queue limit reached|No connections available/.test(error.message)) {
+        res.status(503).json({message: "Server busy"});
+        return;
+    }
+    if (typeof error === "object" && error !== null && "status" in error && error.status === 413) {
+        res.status(413).json({message: "Request too large"});
         return;
     }
     console.error("Request failed");

@@ -1,0 +1,58 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+<MainLayout title="Verify email | Keyboard Trainer" mainContainerClass="body-container-full-page">
+    <section class="container">
+        <h1>Verify your email</h1>
+        <p id="verification-message" role="status">Open the verification link from your email.</p>
+        <form id="registration-confirmation" method="post" hidden>
+            <label>Name <input name="name" autocomplete="name" minlength="2" maxlength="50" required /></label>
+            <label>Password <input name="password" type="password" autocomplete="new-password" minlength="15" maxlength="128" required /></label>
+            <button type="submit" class="button">Create account</button>
+        </form>
+        <button id="email-confirmation" class="button" hidden>Confirm new email</button>
+        <p><a href="/login#sign-in">Back to sign in</a></p>
+    </section>
+</MainLayout>
+<script>
+    import {client} from "../scripts/api/client";
+    const match = /^#(register|email)-([a-f0-9]{64})$/.exec(location.hash);
+    const message = document.querySelector<HTMLElement>("#verification-message")!;
+    const form = document.querySelector<HTMLFormElement>("#registration-confirmation")!;
+    const button = document.querySelector<HTMLButtonElement>("#email-confirmation")!;
+    if (match) {
+        const [, kind, token] = match;
+        history.replaceState(null, "", location.pathname);
+        if (kind === "register") {
+            form.hidden = false;
+            message.textContent = "Choose your name and password to complete registration.";
+            form.addEventListener("submit", async event => {
+                event.preventDefault();
+                const submit = form.querySelector<HTMLButtonElement>("button")!;
+                submit.disabled = true;
+                try {
+                    const data = Object.fromEntries(new FormData(form));
+                    await client.post("/api/register/verify", {...data, token});
+                    form.reset();
+                    form.hidden = true;
+                    message.textContent = "Account created. You can now sign in.";
+                } catch {
+                    message.textContent = "Could not complete registration. The link may have expired.";
+                } finally { submit.disabled = false; }
+            });
+        } else {
+            button.hidden = false;
+            message.textContent = "Confirm your new email while signed in to your account.";
+            button.addEventListener("click", async () => {
+                button.disabled = true;
+                try {
+                    await client.post("/api/users/me/email/verify", {token});
+                    button.hidden = true;
+                    message.textContent = "Email confirmed. Please sign in again.";
+                } catch {
+                    message.textContent = "Could not confirm email. Check that you are signed in, or request a new link.";
+                } finally { button.disabled = false; }
+            });
+        }
+    }
+</script>

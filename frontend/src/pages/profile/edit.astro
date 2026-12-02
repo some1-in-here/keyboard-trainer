@@ -18,7 +18,7 @@ import UserImageObject from "../../components/UserImageObject.astro";
                 </label>
             </div>
 
-            <form class="edit-profile__form">
+            <form class="edit-profile__form" method="post">
                 <div class="edit-profile__form-field">
                     <label for="name">Name</label>
                     <input id="name" name="name" type="text" value="">
@@ -28,6 +28,10 @@ import UserImageObject from "../../components/UserImageObject.astro";
                     <input id="email" name="email" type="text" value="">
                 </div>
 
+                <div class="edit-profile__form-field">
+                    <label for="profile-password">Current password</label>
+                    <input id="profile-password" name="currentPassword" type="password" autocomplete="current-password" required>
+                </div>
                 <div class="edit-profile__wrapper-form-choose">
                     <button class="button button_form edit-profile__save-btn">Save
                     </button>
@@ -74,6 +78,7 @@ import UserImageObject from "../../components/UserImageObject.astro";
 
                 <div class="modal__title">Are you sure you want to delete the account?
                 </div>
+                <label><input id="delete-account-password" type="password" autocomplete="current-password" placeholder="Current password"></label>
                 <div class="modal__wrapper-buttons">
                     <button class="button agree">Yes</button>
                     or
@@ -149,11 +154,12 @@ import UserImageObject from "../../components/UserImageObject.astro";
                         />
                     </svg>
                 </div>
-                <div class="modal__title">Input new password</div>
+                <div class="modal__title">Change password</div>
 
-                <form id="password">
+                <form id="password" method="post">
+                    <label><input name="currentPassword" type="password" autocomplete="current-password" placeholder="Current password" required></label>
                     <label>
-                        <input name="password" type="password" placeholder="New password">
+                        <input name="password" type="password" placeholder="New password" autocomplete="new-password" minlength="15" maxlength="128" required>
                     </label>
                     <label>
                         <input name="repeatPassword" type="password"

@@ -8,6 +8,8 @@ export const pool = mysql.createPool({
     password: config.DB_PASSWORD,
     database: config.DB_DATABASE,
     connectionLimit: 10,
+    queueLimit: 30,
+    connectTimeout: 5000,
     charset: "utf8mb4"
 });
 

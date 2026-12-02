@@ -1,12 +1,13 @@
 import {createHash, randomBytes} from "node:crypto";
 import type {CookieOptions, NextFunction, Request, Response} from "express";
-import type {Pool, RowDataPacket} from "mysql2/promise";
+import type {Pool, PoolConnection, RowDataPacket} from "mysql2/promise";
 import {config} from "../../config/env.js";
 import {rows} from "../../database/pool.js";
 import {HttpError} from "../../middleware/http.js";
 
 export const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
-export const cookieName = "kt_session";
+export const secureCookieName = (name: string) => config.NODE_ENV === "production" ? "__Host-" + name : name;
+export const cookieName = secureCookieName("kt_session");
 export const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 export const newToken = () => randomBytes(32).toString("hex");
 export const cookieOptions: CookieOptions = {
@@ -20,12 +21,17 @@ export interface User extends RowDataPacket {
     id: number;
     name: string;
     email: string;
-    password: string
+    password: string;
+    email_verified_at: number | null
 }
 
-export async function issueSession(db: Pool, res: Response, userId: number) {
+export async function createSession(db: Pool | PoolConnection, userId: number) {
     const token = newToken();
     await db.execute("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)", [hashToken(token), userId, Date.now() + SESSION_TTL_MS]);
+    return token;
+}
+
+export function setSession(res: Response, token: string) {
     res.cookie(cookieName, token, {...cookieOptions, maxAge: SESSION_TTL_MS});
 }
 

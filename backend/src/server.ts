@@ -1,3 +1,5 @@
+import rateLimit from "express-rate-limit";
+import {config} from "./config/env.js";
 import express from "express";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
@@ -17,6 +19,8 @@ import {csrf, errors} from "./middleware/http.js";
 export function createApp(db: Pool, frontendDir = fileURLToPath(new URL("../../frontend/dist/", import.meta.url)), textProvider: TextProvider = new LoremIpsumTextProvider()) {
     const app = express();
     app.disable("x-powered-by");
+    app.set("trust proxy", config.TRUST_PROXY === "false" ? false : config.TRUST_PROXY);
+    app.use("/api", rateLimit({windowMs: 60_000, limit: 180, standardHeaders: "draft-8", legacyHeaders: false}));
     app.use(helmet({
         contentSecurityPolicy: {
             directives: {
@@ -24,8 +28,8 @@ export function createApp(db: Pool, frontendDir = fileURLToPath(new URL("../../f
                 scriptSrc: ["'self'"],
                 styleSrc: ["'self'", "'unsafe-inline'"],
                 imgSrc: ["'self'", "data:", "https://i.giphy.com"],
-                objectSrc: ["'self'"],
-                upgradeInsecureRequests: null
+                objectSrc: ["'none'"],
+                upgradeInsecureRequests: config.NODE_ENV === "production" ? [] : null
             }
         }
     }));

@@ -31,7 +31,7 @@ async function editProfile() {
                 async (data: IDataMainData) => validate(data, "changeMainData"),
                 async (data: IDataMainData) => await changeMainData(data),
                 () => {
-                    alert("Email and name have been saved");
+                    alert("Profile saved. If you changed your email or it is not verified, check your inbox for a confirmation link.");
                     window.location.reload();
                 }
             )
@@ -47,7 +47,11 @@ async function editProfile() {
                 closeOnBackgroundSelector: ".modal_delete-account",
                 callbackOnConfirm: async () => {
                     try {
-                        await deleteAccount();
+                        const input = document.querySelector<HTMLInputElement>("#delete-account-password");
+                        const currentPassword = input?.value ?? "";
+                        if (!currentPassword) { alert("Enter your current password"); return; }
+                        if (input) input.value = "";
+                        await deleteAccount(currentPassword);
                         alert("Account has been deleted");
                         window.location.href = MATCH_PAGES_URL["login"].pathname + MATCH_PAGES_URL["login"].possibleHashValue["sign-in"];
                     } catch (error) {

@@ -6,7 +6,7 @@ import MainLayout from "../layouts/MainLayout.astro";
     <div class="wrapper-login wrapper-login_recovery">
         <div class="login-form container" id="container">
             <div id="stage-email" class="form-container recovery-container active">
-                <form id="email">
+                <form id="email" method="post">
                     <h1>Reset password</h1><p class="auth-description">Enter the email associated with your account.</p>
                     
                     
@@ -22,7 +22,7 @@ import MainLayout from "../layouts/MainLayout.astro";
                 </form>
             </div>
             <div id="stage-code" class="form-container recovery-container">
-                <form id="code">
+                <form id="code" method="post">
                     <h1>Enter code</h1>
                     
                     
@@ -38,7 +38,7 @@ import MainLayout from "../layouts/MainLayout.astro";
                 </form>
             </div>
             <div id="stage-new-password" class="form-container recovery-container">
-                <form id="password">
+                <form id="password" method="post">
                     <h1>Create new password</h1>
                     
                     
@@ -48,7 +48,7 @@ import MainLayout from "../layouts/MainLayout.astro";
                     
                     <label>
                         <input name="password" type="password"
-                               placeholder="new password"/>
+                               placeholder="new password" autocomplete="new-password" minlength="15" maxlength="128" required/>
                     </label>
                     <label>
                         <input name="repeatPassword" type="password"

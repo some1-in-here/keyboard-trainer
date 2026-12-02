@@ -3,7 +3,7 @@ import validate from "./validate";
 import {register, signIn} from "../services/services";
 import form from "./form";
 // types
-import type {IDataLogin, IDataRegister} from "../types";
+import type {IDataLogin, IDataRecover__stageEmail} from "../types";
 // general statisticData
 import {MATCH_PAGES_URL} from "../generalData";
 
@@ -23,15 +23,11 @@ function loginFormListener() {
 
     [registerFormElem].forEach(function (registerForm) {
         const bindRegister = form.bind(registerForm,
-            (data: IDataRegister) => validate(data, "register"),
-            async (data: IDataRegister) => await register(data),
-            async (data: IDataLogin) => {
-                try {
-                    await signIn(data);
-                    window.location.href = MATCH_PAGES_URL["testing"].pathname;
-                } catch (error) {
-                    window.location.href = MATCH_PAGES_URL["login"].pathname + MATCH_PAGES_URL["login"].possibleHashValue["sign-in"];
-                }
+            (data: IDataRecover__stageEmail) => validate(data, "email"),
+            async (data: IDataRecover__stageEmail) => await register(data),
+            () => {
+                alert("If registration is available, check your email for a verification link.");
+                window.location.href = "/login#sign-in";
             }
         )
 

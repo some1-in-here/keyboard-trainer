@@ -26,12 +26,7 @@ export const transformYupErrorsIntoObject = (errors: ValidationError): Record<st
 const mainSchemas: TMainSchemas = {
     name: string().ensure().required("Name is obligatory").min(2, "Name is too short").matches(/^[a-zа-яё]+$/ig, "May include only letters"),
     email: string().ensure().required("Email is obligatory").email("Email is incorrect"),
-    password: string()
-        .ensure()
-        .required("Password is obligatory")
-        .min(6, "Password is too short")
-        .max(16, "Password is too long")
-        .matches(/^(?=.*[0-9])(?=.*[(!@#$%^&*])[a-zA-Z0-9(!@#$%^&* ]{6,16}$/, "Password must contain one of the following characters: (!@#$%^&*"),
+    password: string().required("Password is obligatory").min(15, "Use at least 15 characters").max(128, "Password is too long"),
     temporaryCode: number().required("Code is obligatory. It has been sent to your email address."),
     trainingOwnChars: string().ensure().matches(/^[0-9}{\[\]:;'\/"<>,.~?!@#$%^&*()_+№\-=]+$/, "May contain one of the following characters: 0-9}{\\[\\]:;'\\/\"<>,.~?!@#$%^&*()_+№\\-=")
 }
@@ -39,7 +34,7 @@ const mainSchemas: TMainSchemas = {
 const complexSchemas: TComplexSchemas = {
     signIn: object({
         email: mainSchemas.email,
-        password: mainSchemas.password
+        password: string().required("Password is obligatory").max(128)
     }),
     register: object({
         name: mainSchemas.name,
@@ -54,7 +49,8 @@ const complexSchemas: TComplexSchemas = {
     }),
     changeMainData: object({
         name: mainSchemas.name,
-        email: mainSchemas.email
+        email: mainSchemas.email,
+        currentPassword: string().required("Current password is required").max(128)
     }),
     email: object({
         email: mainSchemas.email

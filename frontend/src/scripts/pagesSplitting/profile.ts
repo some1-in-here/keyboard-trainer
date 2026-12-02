@@ -53,9 +53,11 @@ async function profile() {
 
         // statistic results
         try {
-            const response: IResponseStatistic | Error = await statisticDataGet("all");
+            const loadPage = async (before?: string) => {
+            const response: IResponseStatistic | Error = await statisticDataGet("all", before);
             const data = response as IResponseStatistic;
-            if (!Object.keys(data).length) throw new Error("No results");
+            if (!Object.keys(data).length && !before) throw new Error("No results");
+            resultsElem.querySelector(".load-more-results")?.remove();
 
             for (const timestamp of Object.keys(data).sort().reverse() as (keyof typeof data)[]) {
                 const contentElem = document.createElement("div");
@@ -122,6 +124,20 @@ async function profile() {
                     console.log(error)
                 }
             }
+            const timestamps = Object.keys(data).sort();
+            if (timestamps.length === 10) {
+                const button = document.createElement("button");
+                button.className = "button load-more-results";
+                button.textContent = "Load older results";
+                button.addEventListener("click", async () => {
+                    button.disabled = true;
+                    try { await loadPage(timestamps[0]); }
+                    catch { button.disabled = false; alert("Could not load results"); }
+                });
+                resultsElem.append(button);
+            }
+            };
+            await loadPage();
         } catch (error) {
             const plug = resultsElem.querySelector(".plug")
             plug.classList.remove("hidden");
