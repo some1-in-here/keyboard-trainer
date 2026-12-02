@@ -10,7 +10,7 @@ async function bounded<T>(action: () => Promise<T>): Promise<T> {
     finally { active--; }
 }
 
-const options = {type: argon2.argon2id, memoryCost: 65536, timeCost: 3, parallelism: 1};
+const options = {type: argon2.argon2id, memoryCost: 65536, timeCost: 3, parallelism: 1} as const;
 let dummy: string | undefined;
 export const hashPassword = (value: string) => bounded(() => argon2.hash(value, options));
 export const verifyPassword = (hash: string | undefined, value: string) => bounded(async () => {
